@@ -1,0 +1,1 @@
+PASS 120 rate/channel/model cases: LV2 ABI, controls, latency, reference audio, model/bypass changes, in-place, NaN input, arbitrary/zero blocks, reactivation, missing connections

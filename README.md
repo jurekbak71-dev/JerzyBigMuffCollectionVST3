@@ -4,6 +4,10 @@ VST3 fuzz collection with **13 schematic-based circuit revisions, 14 circuit mod
 
 **Accuracy status:** component values follow the supplied Kit Rae / BigMuffPage schematics, with explicit ambiguity notes. Device characteristics are nominal and uncalibrated. The numerical model passed 41 independent ngspice comparisons, but has not been matched against physical pedals. [Model assumptions and validation report](docs/ANALOG_MODEL.md).
 
+## Raspberry Pi 4B: LV2 for MODEP / Zynthian
+
+[Download the universal ARM64 + ARM32 LV2 ZIP](https://github.com/jurekbak71-dev/JerzyBigMuffCollectionVST3/raw/refs/heads/main/downloads/JerzyMuffCollection-RPi4-LV2-0.2.0.zip). Includes mono/stereo, all 20 modes, factory presets, MOD web GUI, offline installer and complete GPL/JUCE sources. [Install instructions](docs/LV2_RPI.md) · [Validation and hardware limitations](docs/LV2_VALIDATION.md). Requires Bullseye/glibc >= 2.31; physical Pi performance remains unverified.
+
 ## Download Windows VST3
 
 [Download experimental 0.2.0 Win64 ZIP](https://github.com/jurekbak71-dev/JerzyBigMuffCollectionVST3/raw/refs/heads/main/downloads/JerzyMuffCollection-Win64-0.2.0.zip) · [SHA-256](downloads/JerzyMuffCollection-Win64-0.2.0.zip.sha256)

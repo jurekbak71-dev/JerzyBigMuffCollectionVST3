@@ -1,0 +1,2 @@
+PASS Lilv discovery/metadata: mono 8 ports; 20 circuit/legacy choices; default Supa
+PASS Lilv discovery/metadata: stereo 10 ports; 20 circuit/legacy choices; default Supa

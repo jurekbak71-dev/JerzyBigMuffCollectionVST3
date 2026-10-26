@@ -1,0 +1,80 @@
+name: Build and test RPi4 LV2
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 4f43011b96eb0636104cb3e433894cda98243626
+          path: deps/JUCE
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build liblilv-0-0
+      - run: cmake -S lv2 -B build-lv2 -G Ninja -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR="$PWD/deps/JUCE"
+      - run: cmake --build build-lv2 --parallel 2
+      - run: ctest --test-dir build-lv2 --output-on-failure
+      - run: python3 tools/validate_lv2.py build-lv2/JerzyMuffCollection.lv2
+      - run: python3 tests/Lv2InstallerTests.py && bash -n scripts/install-lv2.sh
+  arm:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - arch: aarch64
+            triplet: aarch64-linux-gnu
+            qemu: qemu-aarch64
+            cpu: cortex-a72
+          - arch: armhf
+            triplet: arm-linux-gnueabihf
+            qemu: qemu-arm
+            cpu: max
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 4f43011b96eb0636104cb3e433894cda98243626
+          path: deps/JUCE
+      - name: Cross-build and test with Bullseye runtime
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work debian:bullseye bash -euc '
+            apt-get update
+            apt-get install -y --no-install-recommends cmake ninja-build g++-${{ matrix.triplet }} qemu-user
+            cmake -S lv2 -B build-lv2-${{ matrix.arch }} -G Ninja -DCMAKE_BUILD_TYPE=Release -DJUCE_DIR=/work/deps/JUCE -DCMAKE_TOOLCHAIN_FILE=/work/cmake/rpi-${{ matrix.arch }}.cmake
+            cmake --build build-lv2-${{ matrix.arch }} --parallel 2
+            ${{ matrix.qemu }} -cpu ${{ matrix.cpu }} -L /usr/${{ matrix.triplet }} build-lv2-${{ matrix.arch }}/lv2_tests build-lv2-${{ matrix.arch }}/JerzyMuffCollection.lv2/jerzy_muff.so
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lv2-${{ matrix.arch }}
+          path: build-lv2-${{ matrix.arch }}/JerzyMuffCollection.lv2
+          if-no-files-found: error
+  package:
+    needs: [native, arm]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 4f43011b96eb0636104cb3e433894cda98243626
+          path: deps/JUCE
+      - uses: actions/download-artifact@v4
+        with:
+          name: lv2-aarch64
+          path: artifacts/aarch64
+      - uses: actions/download-artifact@v4
+        with:
+          name: lv2-armhf
+          path: artifacts/armhf
+      - run: python3 scripts/package-lv2.py --aarch64 artifacts/aarch64 --armhf artifacts/armhf --juce-source deps/JUCE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JerzyMuffCollection-RPi4-LV2
+          path: dist/*
+          if-no-files-found: error

@@ -1,0 +1,51 @@
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+@prefix mod: <http://moddevices.com/ns/mod#> .
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> a lv2:Plugin ; lv2:binary <jerzy_muff.so> ; rdfs:seeAlso <jerzy_muff.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> a lv2:Plugin ; lv2:binary <jerzy_muff.so> ; rdfs:seeAlso <jerzy_muff.ttl> .
+
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-0> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-1> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-2> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-3> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-4> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-5> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-6> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-7> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-8> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-9> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-10> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-11> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-12> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-13> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-14> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-15> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-16> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-17> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-18> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono/preset-19> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/mono> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-0> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-1> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-2> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-3> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-4> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-5> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-6> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-7> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-8> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-9> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-10> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-11> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-12> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-13> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-14> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-15> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-16> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-17> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-18> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .
+<https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo/preset-19> a pset:Preset ; lv2:appliesTo <https://jurekbak71-dev.github.io/plugins/jerzy-muff/stereo> ; rdfs:seeAlso <presets.ttl> .

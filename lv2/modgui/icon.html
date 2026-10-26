@@ -1,0 +1,14 @@
+<div class="mod-pedal jerzy-muff{{{cns}}}">
+ <div mod-role="drag-handle" class="muff-drag"></div>
+ <div class="muff-knobs">
+ {{#controls.0}}<div class="muff-knob"><div class="muff-dial" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="film"></div><span>{{name}}</span></div>{{/controls.0}}
+ {{#controls.1}}<div class="muff-knob"><div class="muff-dial" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="film"></div><span>{{name}}</span></div>{{/controls.1}}
+ {{#controls.2}}<div class="muff-knob"><div class="muff-dial" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="film"></div><span>{{name}}</span></div>{{/controls.2}}
+ </div>
+ <div class="muff-brand">JERZY</div><div class="muff-name">MUFF<br>COLLECTION</div>
+ {{#controls.3}}<div class="mod-enumerated muff-model" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="custom-select"><div mod-role="input-control-value" class="mod-enumerated-selected"></div><div class="mod-enumerated-list">{{#scalePoints}}<div mod-role="enumeration-option" mod-port-value="{{value}}">{{label}}</div>{{/scalePoints}}</div></div>{{/controls.3}}
+ <div class="mod-light muff-led" mod-role="bypass-light"></div>
+ <div class="mod-footswitch muff-switch" mod-role="bypass" title="On / bypass"></div>
+ <div class="mod-pedal-input">{{#effect.ports.audio.input}}<div class="mod-input mod-input-disconnected" mod-role="input-audio-port" mod-port-symbol="{{symbol}}" title="{{name}}"></div>{{/effect.ports.audio.input}}</div>
+ <div class="mod-pedal-output">{{#effect.ports.audio.output}}<div class="mod-output mod-output-disconnected" mod-role="output-audio-port" mod-port-symbol="{{symbol}}" title="{{name}}"></div>{{/effect.ports.audio.output}}</div>
+</div>

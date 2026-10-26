@@ -41,7 +41,7 @@ with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
     for name in ['README.md', 'LICENSE', 'docs/JUCE-LICENSE.md']:
         z.write(root / name, name)
     # Include the complete project sources and build recipe, not only binaries.
-    for name in ['Source', 'tests', 'cmake', 'scripts', '.github', 'docs', 'circuits', 'tools']:
+    for name in ['Source', 'lv2', 'tests', 'cmake', 'scripts', '.github', 'docs', 'circuits', 'tools']:
         for p in sorted((root / name).rglob('*')):
             if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc':
                 z.write(p, pathlib.Path('source') / p.relative_to(root))
