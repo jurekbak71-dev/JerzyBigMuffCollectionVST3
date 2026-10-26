@@ -44,10 +44,10 @@ with zipfile.ZipFile(a.output,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for name in ['install-lv2.sh','register-zynthian-lv2.py']:add(z,root/'scripts'/name,name)
  add(z,root/'docs/LV2_RPI.md','README.md');add(z,root/'LICENSE','LICENSE')
  for name in ['LV2_VALIDATION.md','ANALOG_MODEL.md']:add(z,root/'docs'/name,name)
- for dirname in ['Source','lv2','tests','cmake','scripts','tools','.github']:
+ for dirname in ['Source','lv2','tests','cmake','scripts','tools','.github','docs']:
   for f in sorted((root/dirname).rglob('*')):
    if f.is_file() and '__pycache__' not in f.parts and f.suffix!='.pyc':add(z,f,'source/project/'+str(f.relative_to(root)))
- for name in ['CMakeLists.txt','LICENSE','README.md','docs/LV2_RPI.md','docs/LV2_VALIDATION.md','docs/ANALOG_MODEL.md']:
+ for name in ['CMakeLists.txt','LICENSE','README.md','.gitignore']:
   add(z,root/name,'source/project/'+name)
  for f in sorted(a.juce_source.rglob('*')):
   if f.is_file() and '.git' not in f.relative_to(a.juce_source).parts:add(z,f,'source/JUCE/'+str(f.relative_to(a.juce_source)))
