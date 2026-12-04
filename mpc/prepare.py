@@ -16,7 +16,7 @@ s=p.read_text()
 needle='flags.append("-I" + os.path.join(self.project, "src"))'
 assert s.count(needle)==1
 defines=['JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1','JUCE_STANDALONE_APPLICATION=1','JUCE_USE_CURL=0','JUCE_WEB_BROWSER=0','JUCE_USE_FLAC=0','JUCE_USE_OGGVORBIS=0','JUCE_USE_MP3AUDIOFORMAT=0','JUCE_MODAL_LOOPS_PERMITTED=0']
-s=s.replace(needle,needle+'\n        flags.extend('+repr(['-I'+str(juce/'modules'),'-pthread','-Wl,--no-undefined','-lrt','-ldl']+['-D'+d for d in defines])+')')
+s=s.replace(needle,needle+'\n        flags.extend('+repr(['-I'+str(juce/'modules'),'-pthread','-Wno-error=date-time','-Wl,--no-undefined','-lrt','-ldl']+['-D'+d for d in defines])+')')
 p.write_text(s)
 assets=root/'assets';assets.mkdir(exist_ok=True)
 im=Image.new('RGB',(1280,628),(24,25,27));d=ImageDraw.Draw(im)
