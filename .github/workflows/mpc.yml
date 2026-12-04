@@ -30,8 +30,11 @@ jobs:
           g++ -std=c++17 -O2 tests/DspTests.cpp -o /tmp/dsp && /tmp/dsp
           g++ -std=c++17 -O2 tests/CircuitTests.cpp -o /tmp/circuit && /tmp/circuit
       - run: python mpc/prepare.py juce-src mpc-sdk
+      - run: python mpc/patch_telemetry.py mpc-sdk
       - name: Native and both ARM builds
         run: python mpc-sdk/tools/build.py mpc
+      - run: python mpc/custom_skin.py mpc-sdk
+      - run: python mpc-sdk/tools/validate.py "mpc/build/Jerzy - VST - Jerzy Muff Collection" --params mpc/build/params.json
       - name: Host regression
         run: |
           set -euo pipefail
