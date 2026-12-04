@@ -45,6 +45,16 @@ jobs:
             timeout 300 mpc-sdk/.sdk-tools/host_sim "$native" test --seconds 1 --block "$block" --playing --seed "$block" | tee "dist/host-$block.log"
             grep -q '^Result: PASS' "dist/host-$block.log"
           done
+      - name: Compile hardware benchmarks and native smoke run
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          g++ -std=c++17 -O2 -pthread -Impc-sdk/framework mpc/bench.cpp -ldl -o /tmp/muff-bench
+          python -m ziglang c++ -target arm-linux-gnueabihf.2.31 -mcpu=cortex_a17 -std=c++17 -O2 -pthread -Impc-sdk/framework mpc/bench.cpp -ldl -o dist/muff-bench-arm32
+          python -m ziglang c++ -target aarch64-linux-gnu.2.31 -mcpu=cortex_a55 -std=c++17 -O2 -pthread -Impc-sdk/framework mpc/bench.cpp -ldl -o dist/muff-bench-arm64
+          native=$(find mpc/build/native -maxdepth 1 -name '*.so' -print -quit)
+          timeout 300 /tmp/muff-bench "$native" 0.2 -1 | tee dist/benchmark-native.csv
+          cp mpc/HARDWARE.md dist/
       - name: Package with corresponding source and notices
         run: |
           mkdir -p dist/source
@@ -56,7 +66,7 @@ jobs:
           cd mpc/build
           zip -r "$GITHUB_WORKSPACE/dist/Jerzy-Muff-Collection-MPC.zip" "Jerzy - VST - Jerzy Muff Collection"
           cd "$GITHUB_WORKSPACE/dist"
-          sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+          sha256sum *.zip *.tar.gz muff-bench-arm* > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
