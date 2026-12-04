@@ -1,0 +1,35 @@
+{
+  "kit": "violet",
+  "knobImage": "muff-knob.png",
+  "knobFrames": 101,
+  "qlinkGroups": "rows",
+  "pages": [
+    {
+      "name": "MUFF",
+      "background": "panel.png",
+      "controls": [
+        {
+          "param": "Volume",
+          "type": "knob"
+        },
+        {
+          "param": "Tone",
+          "type": "knob"
+        },
+        {
+          "param": "Sustain",
+          "type": "knob"
+        },
+        {
+          "param": "Circuit",
+          "type": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Bypass",
+          "type": "switch"
+        }
+      ]
+    }
+  ]
+}

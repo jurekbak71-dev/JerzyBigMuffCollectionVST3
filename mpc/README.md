@@ -1,0 +1,2 @@
+# MPC port (experimental)
+Original MuffAudioEngine, 14 circuit modes + 6 legacy voices, unchanged headless JUCE 7.0.12. SDK c2a720c87dd68cec2d95fe0382099f9b279c3707. Native + ARM32 + ARM64. Original oversampling and latency retained, 5 MPC parameters (model flattened to all 20 modes); VST3 state interchange not supported. GUI first pass, not original 1:1: custom filmstrip and static Supa-inspired panel. Solver load on Gen2 unknown and may exceed realtime. No hardware acceptance. GPL-3.0-only, package corresponding sources with binaries. CI must pass before distributing.

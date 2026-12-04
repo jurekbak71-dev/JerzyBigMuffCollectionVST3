@@ -1,0 +1,15 @@
+{
+  "name": "Jerzy Muff Collection",
+  "manufacturer": "Jerzy",
+  "version": "0.2.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Jmuf",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/jerzy-muff-collection-arm32.so",
+  "file64": "VST/jerzy-muff-collection-arm64.so",
+  "description": "Original schematic-based Muff circuit engine with 20 modes",
+  "license": "GPL-3.0-only"
+}

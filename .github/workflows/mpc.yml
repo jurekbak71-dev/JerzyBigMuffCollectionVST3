@@ -1,0 +1,66 @@
+name: Muff MPC port
+on:
+  push:
+    branches: [mpc-gen2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: inmusic-software/mpc-plugin-builder-sdk
+          ref: c2a720c87dd68cec2d95fe0382099f9b279c3707
+          path: mpc-sdk
+      - uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 4f43011b96eb0636104cb3e433894cda98243626
+          path: juce-src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow ziglang==0.15.2
+      - name: Original DSP and circuit tests
+        run: |
+          python tools/generate_catalog.py --check
+          g++ -std=c++17 -O2 tests/DspTests.cpp -o /tmp/dsp && /tmp/dsp
+          g++ -std=c++17 -O2 tests/CircuitTests.cpp -o /tmp/circuit && /tmp/circuit
+      - run: python mpc/prepare.py juce-src mpc-sdk
+      - name: Native and both ARM builds
+        run: python mpc-sdk/tools/build.py mpc
+      - name: Host regression
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          native=$(find mpc/build/native -maxdepth 1 -name '*.so' -print -quit)
+          test -n "$native"
+          for block in 32 64 96 128 192 256 512; do
+            timeout 300 mpc-sdk/.sdk-tools/host_sim "$native" test --seconds 1 --block "$block" --playing --seed "$block" | tee "dist/host-$block.log"
+            grep -q '^Result: PASS' "dist/host-$block.log"
+          done
+      - name: Package with corresponding source and notices
+        run: |
+          mkdir -p dist/source
+          git archive HEAD Source mpc LICENSE docs/JUCE-LICENSE.md circuits tools/generate_catalog.py .github/workflows/mpc.yml | tar -x -C dist/source
+          git -C juce-src archive HEAD | tar -x -C dist/source --one-top-level=JUCE
+          git -C mpc-sdk archive HEAD | tar -x -C dist/source --one-top-level=mpc-sdk
+          tar -czf dist/CorrespondingSource.tar.gz -C dist/source .
+          rm -rf dist/source
+          cd mpc/build
+          zip -r "$GITHUB_WORKSPACE/dist/Jerzy-Muff-Collection-MPC.zip" "Jerzy - VST - Jerzy Muff Collection"
+          cd "$GITHUB_WORKSPACE/dist"
+          sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Muff-MPC-test-logs
+          path: dist/*.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jerzy-Muff-Collection-MPC
+          path: dist/
+          if-no-files-found: error
