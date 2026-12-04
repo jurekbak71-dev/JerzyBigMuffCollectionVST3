@@ -10,24 +10,24 @@
       "controls": [
         {
           "param": "Volume",
-          "type": "knob"
+          "widget": "knob"
         },
         {
           "param": "Tone",
-          "type": "knob"
+          "widget": "knob"
         },
         {
           "param": "Sustain",
-          "type": "knob"
+          "widget": "knob"
         },
         {
           "param": "Circuit",
-          "type": "knob",
-          "overlay": "menu"
+          "overlay": "menu",
+          "widget": "knob"
         },
         {
           "param": "Bypass",
-          "type": "switch"
+          "widget": "switch"
         }
       ]
     }
