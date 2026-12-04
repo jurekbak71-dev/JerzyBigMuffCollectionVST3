@@ -55,6 +55,21 @@ jobs:
           native=$(find mpc/build/native -maxdepth 1 -name '*.so' -print -quit)
           timeout 300 /tmp/muff-bench "$native" 0.2 -1 | tee dist/benchmark-native.csv
           cp mpc/HARDWARE.md dist/
+      - name: Require deployable MPC skin before packaging
+        run: |
+          python - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          project=pathlib.Path("mpc")
+          manifest=json.loads((project/"plugin.json").read_text())
+          folder=project/"build"/(manifest["manufacturer"]+" - VST - "+manifest["name"])
+          skins=folder/"Plugin Skins"
+          for name in ("TUI.json","Q-Links.json"):
+              assert (skins/name).is_file() and (skins/name).stat().st_size>0, str(skins/name)
+          assert ET.parse(folder/"version.xml").getroot().findtext("uiversion")=="0.1.0.0"
+          tui=json.loads((skins/"TUI.json").read_text())
+          assert tui["pageData"]["tabs"]
+          print("Required skin files and UI version verified:",folder)
+          PY
       - name: Package with corresponding source and notices
         run: |
           mkdir -p dist/source
